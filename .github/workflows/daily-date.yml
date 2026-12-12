@@ -1,8 +1,9 @@
-mkdir -p .github/workflows
-cat > .github/workflows/daily-date.yml << 'EOF'
 on:
   schedule:
     - cron: '0 6 * * *'
+
+permissions:
+  contents: write
 
 jobs:
   update:
@@ -15,8 +16,4 @@ jobs:
           git config user.email "bot@u"
           git add Pilot/Integration.py
           git diff --cached --quiet || git commit -m "Update date [skip ci]"
-          git push
-EOF
-git add .github/workflows/daily-date.yml
-git commit -m "Add daily date workflow"
-git push   
+          git push   
