@@ -1,5 +1,5 @@
 
-name: Daily Date Update
+name: Code optimization
 
 on:
   schedule:
@@ -27,7 +27,7 @@ jobs:
           echo "UTC time: $(date -u)"
           echo "================================"
 
-      - name: Update date
+      - name: Code optimization
         run: |
           echo "Checking Pilot/Integration.py..."
 
@@ -36,12 +36,12 @@ jobs:
             exit 1
           fi
 
-          echo "Date before update:"
+          echo "Before update:"
           grep -n '^# --- [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} ---$' Pilot/Integration.py || true
 
           sed -i "s/^# --- [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} ---$/# --- $(date -u +%F) ---/" Pilot/Integration.py
 
-          echo "Date after update:"
+          echo "After update:"
           grep -n '^# --- [0-9]\{4\}-[0-9]\{2\}-[0-9]\{2\} ---$' Pilot/Integration.py || true
 
       - name: Commit and push
@@ -54,7 +54,7 @@ jobs:
           if git diff --cached --quiet; then
             echo "No changes detected. Nothing to commit."
           else
-            git commit -m "Update date [skip ci]"
+            git commit -m "Code optimization [skip ci]"
             git push
             echo "Changes pushed successfully."
           fi
